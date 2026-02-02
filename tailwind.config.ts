@@ -1,22 +1,12 @@
-// استبدل هذا:
-import svgToDataUri from "mini-svg-data-uri";
-
-// بـ هذا:
-const svgToDataUri = (str: string) => {
-  const module = require('mini-svg-data-uri');
-  // تحقق من شكل التصدير
-  if (typeof module === 'function') {
-    return module(str);
-  } else if (module && typeof module.default === 'function') {
-    return module.default(str);
-  }
-  // احتياطي
-  return `data:image/svg+xml,${encodeURIComponent(str)}`;
-};
 import type { Config } from "tailwindcss";
 import { default as flattenColorPalette } from "tailwindcss/lib/util/flattenColorPalette";
 
 import "tailwindcss/colors";
+
+// دالة بديلة لـ svgToDataUri
+function svgToDataUri(svgString: string) {
+  return `data:image/svg+xml,${encodeURIComponent(svgString)}`;
+}
 
 const config = {
   darkMode: ["class"],
@@ -51,18 +41,18 @@ const config = {
         },
         blue: {
           100: "#E4ECFF",
-          500: "#3b82f6", // أضفنا blue-500
+          500: "#3b82f6",
         },
         purple: {
           DEFAULT: "#CBACF9",
-          600: "#7c3aed", // أضفنا purple-600
+          600: "#7c3aed",
         },
         green: {
-          400: "#4ade80", // أضفنا green-400
-          500: "#22c55e", // أضفنا green-500
+          400: "#4ade80",
+          500: "#22c55e",
         },
         pink: {
-          400: "#f472b6", // أضفنا pink-400
+          400: "#f472b6",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -103,7 +93,6 @@ const config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      // ⬇️⬇️⬇️ **الإضافات العربية ⬇️⬇️⬇️**
       fontFamily: {
         arabic: ["Cairo", "Tajawal", "sans-serif"],
         cairo: ["Cairo", "sans-serif"],
@@ -123,7 +112,6 @@ const config = {
         'rtl-safe': 'safe',
         'ltr-safe': 'safe',
       },
-      // ⬆️⬆️⬆️ **نهاية الإضافات العربية ⬆️⬆️⬆️**
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -208,7 +196,6 @@ const config = {
   plugins: [
     require("tailwindcss-animate"),
     addVariablesForColors,
-    // ⬇️⬇️⬇️ **إضافة دعم RTL ⬇️⬇️⬇️**
     function ({ addUtilities, theme }: any) {
       const rtlUtilities = {
         '.text-right-rtl': {
@@ -236,7 +223,6 @@ const config = {
       };
       addUtilities(rtlUtilities);
     },
-    // ⬆️⬆️⬆️ **نهاية إضافة دعم RTL ⬆️⬆️⬆️**
     function ({ matchUtilities, theme }: any) {
       matchUtilities(
         {
