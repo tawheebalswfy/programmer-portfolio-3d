@@ -1,4 +1,18 @@
+// استبدل هذا:
 import svgToDataUri from "mini-svg-data-uri";
+
+// بـ هذا:
+const svgToDataUri = (str: string) => {
+  const module = require('mini-svg-data-uri');
+  // تحقق من شكل التصدير
+  if (typeof module === 'function') {
+    return module(str);
+  } else if (module && typeof module.default === 'function') {
+    return module.default(str);
+  }
+  // احتياطي
+  return `data:image/svg+xml,${encodeURIComponent(str)}`;
+};
 import type { Config } from "tailwindcss";
 import { default as flattenColorPalette } from "tailwindcss/lib/util/flattenColorPalette";
 
